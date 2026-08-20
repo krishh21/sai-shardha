@@ -9,6 +9,7 @@ import maharashtrianMenuImage from './assets/maharastian.webp'
 import nameImage from './assets/name.webp'
 import officeMealImage from './assets/officemeal.webp'
 import saiBannerImage from './assets/sai-banner.png'
+import saiLogoImage from './assets/saifavicon.png'
 import starterMenuImage from './assets/starter.webp'
 import vastuImage from './assets/vastu.webp'
 import weddingImage from './assets/wedding.webp'
@@ -166,7 +167,9 @@ function Header() {
   return (
     <nav className="topbar" aria-label="Primary navigation">
       <a className="brand" href="#home" aria-label="Sai Shraddha Caterers home">
-        <span className="brand-mark">SS</span>
+        <span className="brand-mark">
+          <img src={saiLogoImage} alt="" aria-hidden="true" />
+        </span>
         <span>Sai Shraddha Caterers</span>
       </a>
       <div className="nav-links">
@@ -227,17 +230,40 @@ function Hero({ onContactClick, isContactOpen }) {
 function BusinessInfo() {
   return (
     <section className="info-strip" aria-label="Business details">
-      <div>
-        <span>Address</span>
-        <strong>Bhumkar Chowk, Wakad, Pune 411057</strong>
+      <div className="info-item">
+        <span className="info-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" role="img">
+            <path d="M12 21s7-5.4 7-12a7 7 0 0 0-14 0c0 6.6 7 12 7 12Z" />
+            <circle cx="12" cy="9" r="2.4" />
+          </svg>
+        </span>
+        <span className="info-copy">
+          <span>Address</span>
+          <strong>Bhumkar Chowk, Wakad, Pune 411057</strong>
+        </span>
       </div>
-      <div>
-        <span>Hours</span>
-        <strong>Open 24 hours</strong>
+      <div className="info-item">
+        <span className="info-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" role="img">
+            <circle cx="12" cy="12" r="8" />
+            <path d="M12 7v5l3.5 2" />
+          </svg>
+        </span>
+        <span className="info-copy">
+          <span>Hours</span>
+          <strong>Open 24 hours</strong>
+        </span>
       </div>
-      <div>
-        <span>Phone</span>
-        <strong>{phoneDisplay}</strong>
+      <div className="info-item">
+        <span className="info-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" role="img">
+            <path d="M7 5.5 9.2 4l2.6 5-2.1 1.4a11 11 0 0 0 4.9 4.9l1.4-2.1 5 2.6-1.5 2.2c-.6.9-1.7 1.3-2.8 1a16.2 16.2 0 0 1-11.7-11.7c-.3-1.1.1-2.2 1-2.8Z" />
+          </svg>
+        </span>
+        <span className="info-copy">
+          <span>Phone</span>
+          <strong>{phoneDisplay}</strong>
+        </span>
       </div>
     </section>
   )
@@ -432,16 +458,27 @@ function CTA() {
       <h2>Planning an event in Pune?</h2>
       <p>Talk to Sai Shraddha Caterers and get a menu suggestion today.</p>
       <div className="cta-actions">
-        <a className="primary-button" href={`tel:${phoneDial}`}>
-          Call {phoneDisplay}
+        <a className="primary-button cta-link cta-call-link" href={`tel:${phoneDial}`}>
+          <span className="cta-link-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" role="img">
+              <path d="M7 5.5 9.2 4l2.6 5-2.1 1.4a11 11 0 0 0 4.9 4.9l1.4-2.1 5 2.6-1.5 2.2c-.6.9-1.7 1.3-2.8 1a16.2 16.2 0 0 1-11.7-11.7c-.3-1.1.1-2.2 1-2.8Z" />
+            </svg>
+          </span>
+          <span>Call {phoneDisplay}</span>
         </a>
         <a
-          className="secondary-button"
+          className="secondary-button cta-link cta-whatsapp-link"
           href={`https://wa.me/${phoneDial.replace('+', '')}?text=${whatsappMessage}`}
           target="_blank"
           rel="noreferrer"
         >
-          WhatsApp Chat
+          <span className="cta-link-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" role="img">
+              <path d="M5.4 18.7 6.5 15A7.4 7.4 0 1 1 9 17.5l-3.6 1.2Z" />
+              <path d="M9.3 8.7c.2-.4.4-.5.7-.5h.5c.2 0 .4.1.5.4l.7 1.6c.1.3 0 .5-.1.7l-.4.5c-.1.1-.2.3-.1.4.4.8 1.1 1.5 2 1.9.1.1.3 0 .4-.1l.6-.7c.2-.2.4-.2.7-.1l1.5.8c.3.1.4.3.4.6 0 .6-.4 1.5-1.1 1.7-1.2.4-3.6-.6-5.1-2.1-1.5-1.5-2.6-3.8-2.2-5.1Z" />
+            </svg>
+          </span>
+          <span>WhatsApp Chat</span>
         </a>
       </div>
     </section>

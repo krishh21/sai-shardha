@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import birthdayImage from './assets/birthday-party-catering-service.webp'
 import bulkImage from './assets/bulk.webp'
 import chefImage from './assets/indian-chef-attire-serving-steaming-260nw-2629471937.webp'
@@ -544,11 +544,23 @@ function Footer() {
 }
 
 function FloatingContact({ isOpen, onClose, onToggle }) {
+  const skipNextClickRef = useRef(false)
+
   const handleTogglePointerDown = (event) => {
     if (event.pointerType === 'touch' || event.pointerType === 'pen') {
       event.preventDefault()
+      skipNextClickRef.current = true
       onToggle()
     }
+  }
+
+  const handleToggleClick = () => {
+    if (skipNextClickRef.current) {
+      skipNextClickRef.current = false
+      return
+    }
+
+    onToggle()
   }
 
   return (
@@ -565,12 +577,11 @@ function FloatingContact({ isOpen, onClose, onToggle }) {
       <div className="floating-contact" id="floating-contact-panel">
         {isOpen && (
           <div className="floating-options" aria-label="Contact options">
-            {contactOptions.map((option, index) => (
+            {contactOptions.map((option) => (
               <a
                 className="floating-option"
                 href={option.href}
                 key={option.title}
-                style={{ '--option-index': index }}
                 target={option.external ? '_blank' : undefined}
                 rel={option.external ? 'noreferrer' : undefined}
               >
@@ -593,7 +604,7 @@ function FloatingContact({ isOpen, onClose, onToggle }) {
           aria-expanded={isOpen}
           aria-controls="floating-contact-panel"
           onPointerDown={handleTogglePointerDown}
-          onClick={onToggle}
+          onClick={handleToggleClick}
         >
           <ContactIcon name={isOpen ? 'close' : 'call'} />
         </button>

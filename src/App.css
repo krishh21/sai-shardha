@@ -714,7 +714,7 @@ h2 {
   display: grid;
   justify-items: end;
   gap: 14px;
-  pointer-events: none;
+  pointer-events: auto;
 }
 
 .floating-options {
@@ -799,9 +799,9 @@ h2 {
 .floating-toggle {
   border: 0;
   cursor: pointer;
-  pointer-events: auto;
   touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
+  user-select: none;
 }
 
 .floating-toggle.open {

@@ -544,19 +544,21 @@ function Footer() {
 }
 
 function FloatingContact({ isOpen, onClose, onToggle }) {
-  const skipNextClickRef = useRef(false)
+  const ignoreClickRef = useRef(false)
 
-  const handleTogglePointerDown = (event) => {
-    if (event.pointerType === 'touch' || event.pointerType === 'pen') {
-      event.preventDefault()
-      skipNextClickRef.current = true
-      onToggle()
-    }
+  const handleToggleTouchStart = (event) => {
+    event.preventDefault()
+    event.stopPropagation()
+    ignoreClickRef.current = true
+    onToggle()
+
+    window.setTimeout(() => {
+      ignoreClickRef.current = false
+    }, 450)
   }
 
   const handleToggleClick = () => {
-    if (skipNextClickRef.current) {
-      skipNextClickRef.current = false
+    if (ignoreClickRef.current) {
       return
     }
 
@@ -603,7 +605,7 @@ function FloatingContact({ isOpen, onClose, onToggle }) {
           aria-label={isOpen ? 'Close contact options' : 'Open contact options'}
           aria-expanded={isOpen}
           aria-controls="floating-contact-panel"
-          onPointerDown={handleTogglePointerDown}
+          onTouchStart={handleToggleTouchStart}
           onClick={handleToggleClick}
         >
           <ContactIcon name={isOpen ? 'close' : 'call'} />

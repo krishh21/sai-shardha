@@ -152,7 +152,8 @@ h1 {
 
 .hero-image {
   position: relative;
-  min-height: 520px;
+  min-height: 0;
+  aspect-ratio: 2 / 1;
   overflow: hidden;
   border-radius: 8px;
   box-shadow: 0 30px 70px rgba(62, 37, 19, 0.22);
@@ -704,7 +705,7 @@ h2 {
   }
 
   .hero-image {
-    min-height: 380px;
+    min-height: 0;
   }
 
   .service-card {
@@ -802,7 +803,7 @@ h2 {
   }
 
   .hero-image {
-    min-height: 300px;
+    min-height: 0;
   }
 
   .services-section,

@@ -8,6 +8,7 @@ import houseImage from './assets/house.webp'
 import maharashtrianMenuImage from './assets/maharastian.webp'
 import nameImage from './assets/name.webp'
 import officeMealImage from './assets/officemeal.webp'
+import saiBannerImage from './assets/sai-banner.png'
 import starterMenuImage from './assets/starter.webp'
 import vastuImage from './assets/vastu.webp'
 import weddingImage from './assets/wedding.webp'
@@ -211,8 +212,8 @@ function Hero({ onContactClick, isContactOpen }) {
 
       <div className="hero-image" aria-label="Catering buffet presentation">
         <img
-          src="https://images.unsplash.com/photo-1543352634-a1c51d9f1fa7?auto=format&fit=crop&w=1200&q=85"
-          alt="Indian catering buffet with colorful dishes"
+          src={saiBannerImage}
+          alt="Sai Shraddha Caterers banner with Indian food presentation"
         />
         <div className="rating-card">
           <strong>4.8/5</strong>

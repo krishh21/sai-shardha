@@ -15,7 +15,7 @@ import './App.css'
 
 const phoneDisplay = '072187 76937'
 const phoneDial = '+917218776937'
-const email = 'saishraddhacaterers@example.com'
+const email = 'vahire249@gmail.com'
 const whatsappMessage = encodeURIComponent(
   'Hi Sai Shraddha Caterers, I would like to enquire about catering services.',
 )

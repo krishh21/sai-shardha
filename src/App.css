@@ -180,19 +180,39 @@ h1 {
   position: absolute;
   right: 18px;
   bottom: 18px;
-  display: grid;
-  gap: 2px;
-  padding: 14px 16px;
+  display: inline-grid;
+  grid-template-columns: 34px minmax(0, 1fr);
+  gap: 10px;
+  align-items: center;
+  padding: 12px 14px;
   border-radius: 8px;
   background: rgba(255, 255, 255, 0.94);
   box-shadow: 0 12px 30px rgba(0, 0, 0, 0.16);
 }
 
-.rating-card strong {
-  font-size: 24px;
+.rating-icon {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  border-radius: 50%;
+  background: #f3b43f;
+  color: #241f1b;
+  font-size: 18px;
+  line-height: 1;
 }
 
-.rating-card span,
+.rating-copy {
+  display: grid;
+  gap: 1px;
+}
+
+.rating-card strong {
+  font-size: 22px;
+  line-height: 1;
+}
+
+.rating-copy span,
 .info-copy span {
   color: #7b6653;
   font-size: 14px;
@@ -676,23 +696,27 @@ h2 {
   inset: 0;
   z-index: 40;
   border: 0;
-  background: rgba(15, 15, 15, 0.25);
+  background: rgba(15, 15, 15, 0.2);
   cursor: pointer;
+  animation: backdrop-in 180ms ease-out both;
 }
 
 .floating-contact {
   position: fixed;
   right: 24px;
-  bottom: 24px;
-  z-index: 50;
+  bottom: 42px;
+  z-index: 80;
   display: grid;
   justify-items: end;
   gap: 14px;
+  pointer-events: none;
 }
 
 .floating-options {
   display: grid;
   gap: 12px;
+  pointer-events: auto;
+  transform-origin: right bottom;
 }
 
 .floating-option {
@@ -702,7 +726,17 @@ h2 {
   align-items: center;
   color: #152036;
   transform-origin: right center;
-  animation: option-in 180ms ease both;
+  opacity: 0;
+  will-change: opacity, transform;
+  animation: option-in 260ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation-delay: calc(var(--option-index) * 45ms);
+  transition: transform 180ms ease;
+  pointer-events: auto;
+  touch-action: manipulation;
+}
+
+.floating-option:hover {
+  transform: translateX(-3px);
 }
 
 .floating-option span {
@@ -738,8 +772,20 @@ h2 {
   box-shadow: 0 14px 32px rgba(0, 0, 0, 0.22);
 }
 
-.floating-option i {
-  font-size: 23px;
+.floating-option svg,
+.floating-toggle svg {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.9;
+}
+
+.floating-option .whatsapp svg {
+  width: 26px;
+  height: 26px;
 }
 
 .floating-option .whatsapp,
@@ -757,24 +803,61 @@ h2 {
 
 .floating-toggle {
   border: 0;
-  font-size: 28px;
   cursor: pointer;
+  pointer-events: auto;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background 180ms ease,
+    transform 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.floating-toggle:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 18px 38px rgba(0, 0, 0, 0.26);
 }
 
 .floating-toggle.open {
   background: #1b7f3a;
-  font-size: 34px;
+}
+
+.floating-toggle.open svg {
+  width: 28px;
+  height: 28px;
 }
 
 @keyframes option-in {
   from {
     opacity: 0;
-    transform: translateY(8px) scale(0.96);
+    transform: translateY(14px) scale(0.92);
   }
 
   to {
     opacity: 1;
     transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes backdrop-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes option-in-mobile {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0) scale(0.94);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
   }
 }
 
@@ -881,21 +964,87 @@ h2 {
 
   .floating-contact {
     right: 16px;
-    bottom: 16px;
+    bottom: calc(76px + env(safe-area-inset-bottom));
+    gap: 12px;
+  }
+
+  .site-shell.contact-is-open > :not(.floating-contact, .contact-backdrop) {
+    filter: none;
+  }
+
+  .contact-backdrop {
+    background: rgba(15, 15, 15, 0.14);
+    animation-duration: 140ms;
+  }
+
+  .floating-options {
+    gap: 10px;
   }
 
   .floating-option {
     grid-template-columns: minmax(156px, 1fr) 54px;
+    transform-origin: right bottom;
+    animation-name: option-in-mobile;
+    animation-duration: 320ms;
+    animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+    animation-delay: calc(var(--option-index) * 34ms);
+  }
+
+  .floating-option:hover {
+    transform: none;
+  }
+
+  .floating-option span {
+    min-height: 58px;
+    padding: 11px 14px;
+    box-shadow: 0 10px 24px rgba(26, 26, 26, 0.14);
   }
 
   .floating-option i,
   .floating-toggle {
-    width: 54px;
-    height: 54px;
+    width: 60px;
+    height: 60px;
+  }
+
+  .floating-toggle {
+    box-shadow: 0 14px 28px rgba(0, 0, 0, 0.24);
+  }
+
+  .floating-toggle svg {
+    width: 26px;
+    height: 26px;
+  }
+
+  .floating-toggle:hover {
+    transform: none;
   }
 
   .hero-image {
     min-height: 0;
+  }
+
+  .rating-card {
+    right: 10px;
+    bottom: 10px;
+    grid-template-columns: 28px minmax(0, 1fr);
+    gap: 8px;
+    max-width: calc(100% - 20px);
+    padding: 8px 10px;
+  }
+
+  .rating-icon {
+    width: 28px;
+    height: 28px;
+    font-size: 15px;
+  }
+
+  .rating-card strong {
+    font-size: 17px;
+  }
+
+  .rating-copy span {
+    font-size: 12px;
+    line-height: 1.15;
   }
 
   .services-section,

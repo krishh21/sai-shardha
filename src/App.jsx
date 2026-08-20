@@ -144,7 +144,7 @@ const contactOptions = [
     text: 'Chat with our catering team',
     href: `https://wa.me/${phoneDial.replace('+', '')}?text=${whatsappMessage}`,
     className: 'whatsapp',
-    icon: '☏',
+    icon: 'whatsapp',
     external: true,
   },
   {
@@ -152,16 +152,51 @@ const contactOptions = [
     text: 'Speak with us directly',
     href: `tel:${phoneDial}`,
     className: 'call',
-    icon: '☎',
+    icon: 'call',
   },
   {
     title: 'Email Us',
     text: 'Send your requirements',
     href: `mailto:${email}?subject=${encodeURIComponent('Catering enquiry')}`,
     className: 'email',
-    icon: '✉',
+    icon: 'email',
   },
 ]
+
+function ContactIcon({ name }) {
+  if (name === 'whatsapp') {
+    return (
+      <svg viewBox="0 0 24 24" role="img">
+        <path d="M5.4 18.7 6.5 15A7.4 7.4 0 1 1 9 17.5l-3.6 1.2Z" />
+        <path d="M9.3 8.7c.2-.4.4-.5.7-.5h.5c.2 0 .4.1.5.4l.7 1.6c.1.3 0 .5-.1.7l-.4.5c-.1.1-.2.3-.1.4.4.8 1.1 1.5 2 1.9.1.1.3 0 .4-.1l.6-.7c.2-.2.4-.2.7-.1l1.5.8c.3.1.4.3.4.6 0 .6-.4 1.5-1.1 1.7-1.2.4-3.6-.6-5.1-2.1-1.5-1.5-2.6-3.8-2.2-5.1Z" />
+      </svg>
+    )
+  }
+
+  if (name === 'email') {
+    return (
+      <svg viewBox="0 0 24 24" role="img">
+        <path d="M4 7.5h16v10H4z" />
+        <path d="m4.5 8 7.5 5.4L19.5 8" />
+      </svg>
+    )
+  }
+
+  if (name === 'close') {
+    return (
+      <svg viewBox="0 0 24 24" role="img">
+        <path d="m7 7 10 10" />
+        <path d="m17 7-10 10" />
+      </svg>
+    )
+  }
+
+  return (
+    <svg viewBox="0 0 24 24" role="img">
+      <path d="M7 5.5 9.2 4l2.6 5-2.1 1.4a11 11 0 0 0 4.9 4.9l1.4-2.1 5 2.6-1.5 2.2c-.6.9-1.7 1.3-2.8 1a16.2 16.2 0 0 1-11.7-11.7c-.3-1.1.1-2.2 1-2.8Z" />
+    </svg>
+  )
+}
 
 function Header() {
   return (
@@ -219,8 +254,11 @@ function Hero({ onContactClick, isContactOpen }) {
           alt="Sai Shraddha Caterers banner with Indian food presentation"
         />
         <div className="rating-card">
-          <strong>4.8/5</strong>
-          <span>162 Google reviews</span>
+          <span className="rating-icon" aria-hidden="true">★</span>
+          <span className="rating-copy">
+            <strong>4.8/5</strong>
+            <span>162 Google reviews</span>
+          </span>
         </div>
       </div>
     </section>
@@ -506,6 +544,13 @@ function Footer() {
 }
 
 function FloatingContact({ isOpen, onClose, onToggle }) {
+  const handleTogglePointerDown = (event) => {
+    if (event.pointerType === 'touch' || event.pointerType === 'pen') {
+      event.preventDefault()
+      onToggle()
+    }
+  }
+
   return (
     <>
       {isOpen && (
@@ -520,11 +565,12 @@ function FloatingContact({ isOpen, onClose, onToggle }) {
       <div className="floating-contact" id="floating-contact-panel">
         {isOpen && (
           <div className="floating-options" aria-label="Contact options">
-            {contactOptions.map((option) => (
+            {contactOptions.map((option, index) => (
               <a
                 className="floating-option"
                 href={option.href}
                 key={option.title}
+                style={{ '--option-index': index }}
                 target={option.external ? '_blank' : undefined}
                 rel={option.external ? 'noreferrer' : undefined}
               >
@@ -533,7 +579,7 @@ function FloatingContact({ isOpen, onClose, onToggle }) {
                   <small>{option.text}</small>
                 </span>
                 <i className={option.className} aria-hidden="true">
-                  {option.icon}
+                  <ContactIcon name={option.icon} />
                 </i>
               </a>
             ))}
@@ -545,9 +591,11 @@ function FloatingContact({ isOpen, onClose, onToggle }) {
           type="button"
           aria-label={isOpen ? 'Close contact options' : 'Open contact options'}
           aria-expanded={isOpen}
+          aria-controls="floating-contact-panel"
+          onPointerDown={handleTogglePointerDown}
           onClick={onToggle}
         >
-          {isOpen ? '×' : '☏'}
+          <ContactIcon name={isOpen ? 'close' : 'call'} />
         </button>
       </div>
     </>

@@ -83,6 +83,12 @@
   color: #ce2f20;
 }
 
+.nav-call:visited,
+.nav-call:active,
+.nav-call:focus {
+  color: #ce2f20;
+}
+
 .hero-section {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(330px, 0.88fr);
@@ -925,6 +931,8 @@ h2 {
 
   .nav-call {
     display: inline-flex;
+    flex: 0 0 auto;
+    min-width: 76px;
     min-height: 38px;
     align-items: center;
     justify-content: center;
@@ -933,7 +941,17 @@ h2 {
     background: #ce2f20;
     color: #fff;
     font-size: 13px;
+    font-weight: 850;
+    line-height: 1;
+    white-space: nowrap;
     box-shadow: 0 10px 24px rgba(206, 47, 32, 0.2);
+  }
+
+  .nav-call:visited,
+  .nav-call:active,
+  .nav-call:focus {
+    color: #fff;
+    background: #ce2f20;
   }
 
   .hero-section {
